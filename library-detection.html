@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="case-study.css">
   <link rel="stylesheet" href="theme-clean.css">
+  <link rel="stylesheet" href="project-media.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -31,9 +32,11 @@
       <p class="case-subtitle">AI 기반 도서 라벨 탐지 · 청구기호 OCR</p>
       <p class="case-summary">서가 사진에서 책등의 청구기호 라벨을 찾고, 잘라낸 영역을 확대해 글자를 읽는 파이프라인을 구현했습니다. 실제 서가 순서와 비교하는 오배열 판정은 다음 단계입니다.</p>
       <ul class="tag-list" aria-label="사용 기술"><li>Python</li><li>Ultralytics YOLO</li><li>EasyOCR</li><li>Pillow</li><li>OpenPyXL</li></ul>
-    </div><div class="case-art"><div class="project-visual visual-library" aria-label="책등 라벨 탐지를 상징하는 그래픽" role="img"><div class="book-spines" aria-hidden="true"><span>AI</span><span>VISION</span><span>DATA</span><span>OCR</span><span>CODE</span></div><div class="visual-bounding-box" aria-hidden="true"><span>BOOK LABEL</span><strong>LABEL</strong></div><div class="visual-corner visual-corner-top"></div><div class="visual-corner visual-corner-bottom"></div><small>DETECTION / OCR / EXPORT</small></div></div></section>
+    </div><div class="case-art"><div class="project-visual media-visual media-library"><img src="assets/library-detection-result.png" alt="실제 서가 사진에서 책등 청구기호 라벨 여덟 개를 탐지 상자로 표시한 결과"><span class="media-label">ACTUAL DETECTION RESULT</span></div></div></section>
 
     <div class="case-strip"><div class="shell case-strip-inner"><span>INPUT <b>서가 사진</b></span><span>DETECT <b>책등 라벨</b></span><span>READ <b>청구기호</b></span><span>EXPORT <b>결과 파일</b></span></div></div>
+
+    <figure class="case-evidence shell"><img src="assets/library-detection-result.png" alt="실제 책등 라벨 탐지 결과. 초록색 상자와 번호, 신뢰도가 여덟 개 라벨에 표시되어 있다" loading="lazy"><figcaption>실제 서가 사진의 라벨 탐지 결과 · 초록색 상자는 탐지 위치와 신뢰도를 표시합니다.</figcaption></figure>
 
     <section class="case-section shell" aria-labelledby="overview-title"><div class="case-section-label"><span>01 / OVERVIEW</span><h2 id="overview-title">프로젝트 개요</h2></div><div class="case-section-content"><p class="case-lead">오배열을 확인하기 위한 첫 단계는 책등의 청구기호를 이미지에서 안정적으로 읽는 것입니다.</p><p>사진에서 라벨 위치를 탐지하고, 상자별 영역을 잘라 OCR을 수행합니다. 현재 확인되는 구현 범위는 라벨 탐지와 청구기호 추출입니다.</p><div class="case-callout"><strong>현재 범위</strong><p>오배열 여부를 자동으로 판정하는 기능과 OCR 정답 기준 정확도는 아직 확인되지 않았습니다.</p></div></div></section>
 
