@@ -20,7 +20,7 @@
   <header class="site-header" id="top"><div class="shell header-inner">
     <a class="brand" href="index.html" aria-label="성민수 포트폴리오 처음으로"><span class="brand-mark">M<span>/</span></span><span class="brand-text">MINSU SEONG<br><small>AI · SOFTWARE</small></span></a>
     <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button>
-    <nav class="primary-nav" id="primary-nav" aria-label="주 메뉴"><a href="index.html#work">프로젝트</a><a href="index.html#improvements">보완 계획</a><a href="index.html#about">소개</a><a href="index.html#awards">수상</a><a href="index.html#learning">교육</a><a href="index.html#contact">연락</a></nav>
+    <nav class="primary-nav" id="primary-nav" aria-label="주 메뉴"><a href="index.html#work">프로젝트</a><a href="index.html#about">소개</a><a href="index.html#awards">수상</a><a href="index.html#learning">교육</a><a href="index.html#contact">연락</a></nav>
     <a class="header-github" href="https://github.com/himmelmin" target="_blank" rel="noopener noreferrer">GITHUB</a>
   </div></header>
 
@@ -50,7 +50,9 @@
 
     <section class="case-section shell" aria-labelledby="challenge-title"><div class="case-section-label"><span>06 / CHALLENGES</span><h2 id="challenge-title">문제와 접근</h2></div><div class="case-section-content case-challenges"><article class="case-challenge"><span>CHALLENGE 01</span><h3>작은 라벨의 흐린 글자</h3><p>잘라낸 라벨 폭이 300px보다 작으면 Lanczos 보간으로 확대해 OCR에 전달합니다.</p></article><article class="case-challenge"><span>CHALLENGE 02</span><h3>청구기호에 섞이는 표시</h3><p>OCR 줄을 위치 순으로 정렬한 뒤 상단의 <code>200</code>과 하단의 <code>0</code> 표시만 제외합니다.</p></article></div></section>
 
-    <section class="case-section shell" aria-labelledby="result-title"><div class="case-section-label"><span>07 / RESULTS</span><h2 id="result-title">결과와 다음 단계</h2></div><div class="case-section-content"><p>50 epoch 학습 로그 마지막 행의 라벨 탐지 <strong>mAP50은 0.916</strong>입니다. 학습 중 검증에 사용한 21장 기준이며 독립적인 최종 테스트 성능은 아닙니다.</p><p>별도 검토표에서는 주석 상자 131개 중 130개가 예측 상자와 IoU 0.5 이상으로 연결됐습니다. 연결되지 않은 예측 53개도 있으나, 주석 누락 가능성을 확인하지 않아 모두 오탐으로 단정하지 않았습니다. OCR 정답 비교 수치는 아직 없습니다.</p><div class="case-next"><h3>다음에 할 일</h3><ul><li>원 청구기호를 대조해 OCR 정확도 평가</li><li>읽은 청구기호와 실제 서가 순서를 비교하는 오배열 판정 구현</li><li>연결되지 않은 탐지와 미탐지 사례를 검토해 모델 개선</li></ul></div></div></section>
+    <section class="case-section shell" aria-labelledby="result-title"><div class="case-section-label"><span>07 / RESULTS</span><h2 id="result-title">결과</h2></div><div class="case-section-content"><p>50 epoch 학습 로그 마지막 행의 라벨 탐지 <strong>mAP50은 0.916</strong>입니다. 학습 중 검증에 사용한 21장 기준이며 독립적인 최종 테스트 성능은 아닙니다.</p><p>별도 검토표에서는 주석 상자 131개 중 130개가 예측 상자와 IoU 0.5 이상으로 연결됐습니다. 연결되지 않은 예측 53개도 있으나, 주석 누락 가능성을 확인하지 않아 모두 오탐으로 단정하지 않았습니다. OCR 정답 비교 수치는 아직 없습니다.</p></div></section>
+
+    <section class="case-section shell" aria-labelledby="improvement-title"><div class="case-section-label"><span>08 / NEXT STEPS</span><h2 id="improvement-title">앞으로 보완할 점</h2></div><div class="case-section-content"><div class="case-next"><ul><li>원 청구기호를 대조해 OCR 정확도 평가</li><li>읽은 청구기호와 실제 서가 순서를 비교하는 오배열 판정 구현</li><li>연결되지 않은 탐지와 미탐지 사례를 검토해 모델 개선</li></ul></div></div></section>
 
     <div class="case-outro shell"><span>NEXT PROJECT</span><a href="drone-tracking.html">드론 객체 추적 제어</a><a class="case-back" href="index.html#work">프로젝트 목록으로</a></div>
   </main>
