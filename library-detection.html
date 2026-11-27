@@ -36,8 +36,6 @@
 
     <div class="case-strip"><div class="shell case-strip-inner"><span>INPUT <b>서가 사진</b></span><span>DETECT <b>책등 라벨</b></span><span>READ <b>청구기호</b></span><span>EXPORT <b>결과 파일</b></span></div></div>
 
-    <figure class="case-evidence shell"><img src="assets/library-detection-result.png" alt="실제 책등 라벨 탐지 결과. 초록색 상자와 번호, 신뢰도가 여덟 개 라벨에 표시되어 있다" loading="lazy"><figcaption>실제 서가 사진의 라벨 탐지 결과 · 초록색 상자는 탐지 위치와 신뢰도를 표시합니다.</figcaption></figure>
-
     <section class="case-section shell" aria-labelledby="overview-title"><div class="case-section-label"><span>01 / OVERVIEW</span><h2 id="overview-title">프로젝트 개요</h2></div><div class="case-section-content"><p class="case-lead">서가에서 책의 위치를 확인하기 위해 먼저 책등의 청구기호를 사진에서 읽는 작업입니다.</p><p>YOLO로 라벨 위치를 찾고, 각 라벨을 잘라 EasyOCR로 읽습니다. 사진 한 장 또는 폴더를 입력할 수 있으며, 탐지 상자가 표시된 이미지와 청구기호 목록을 저장할 수 있습니다.</p><div class="case-callout"><strong>현재 범위</strong><p>라벨 탐지와 청구기호 인식·결과 저장까지 구현했습니다. 읽어 낸 청구기호로 오배열 여부를 자동 판정하는 기능은 아직 구현 단계가 아닙니다.</p></div></div></section>
 
     <section class="case-section shell" aria-labelledby="data-title"><div class="case-section-label"><span>02 / DATA &amp; TRAINING</span><h2 id="data-title">데이터와 학습</h2></div><div class="case-section-content"><p class="case-lead">원본 서가 사진 67장에 책등 라벨 상자 421개를 주석으로 만들었습니다.</p><p>같은 촬영 묶음이 양쪽에 섞이지 않도록 사진을 묶음 단위로 분할해 학습 46장, 검증 21장으로 구성했습니다. 단일 <code>book_label</code> 클래스를 YOLO26n 시작 가중치로 50 epoch, 이미지 크기 960으로 학습했습니다.</p><p class="case-small-note">프로젝트 코드의 폴더명은 <code>test</code>이지만 학습 중 검증에 사용됐습니다. 독립적인 최종 테스트 세트는 아닙니다.</p></div></section>

@@ -1,0 +1,20 @@
+# 성민수 · AI & Software Portfolio
+
+[포트폴리오 사이트 보기](https://himmelmin.github.io/Portfolio_minsu/)
+
+인공지능학과에서 진행한 컴퓨터 비전과 로봇 제어 프로젝트를 정리한 포트폴리오입니다. 각 상세 페이지에는 구현 내용, 확인한 결과, 아직 검증하지 않은 부분, 다음 과제를 구분해 적었습니다.
+
+| 프로젝트 | 구현·진행 내용 | 확인 범위 |
+| --- | --- | --- |
+| [도서 라벨 탐지와 청구기호 OCR](https://himmelmin.github.io/Portfolio_minsu/library-detection.html) | YOLO 라벨 탐지, EasyOCR 인식, 결과 엑셀 저장 | 서가 사진 67장·라벨 주석 421개. 학습 중 검증에 사용한 21장의 탐지 mAP50은 0.916. OCR 정답 비교와 독립 최종 테스트는 아직 없음 |
+| [드론 객체 추적 제어](https://himmelmin.github.io/Portfolio_minsu/drone-tracking.html) | YOLOv3-tiny 탐지 상자의 중심 좌표를 Tello 좌우 이동 명령에 연결 | 코드와 발표자료의 시연 기록을 확인. 추적 정확도와 비행 안정성은 정량 평가 전 |
+| [AutoCar 3G 자율주행](https://himmelmin.github.io/Portfolio_minsu/robot-vehicle.html) | 카메라·LiDAR 기반 실차 테스트 코드, 간단한 주행 영상, MuJoCo A→B 이동 실험 | 실차 환경 점검과 간단한 주행 완료. MuJoCo 이동 실험은 진행 중. 카메라·센서 확장과 차량 3대 강화학습 실험은 향후 계획 |
+
+## 구성
+
+- `index.html`: 포트폴리오 메인 페이지
+- `library-detection.html`, `drone-tracking.html`, `robot-vehicle.html`: 프로젝트 상세 페이지
+- `code/autocar_drive.py`: AutoCar 3G 실차 자율주행 테스트에 사용한 Python 코드
+- `assets/`: 실제 탐지 결과 이미지와 실차 주행 영상 등
+
+사이트는 정적 HTML/CSS/JavaScript로 구성되며 GitHub Pages로 배포됩니다. 메인 화면의 AutoCar 3G 영상과 도서 탐지 이미지는 실제 자료이고, 드론 그래픽은 개념 이미지로 표시했습니다.
