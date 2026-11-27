@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1세대 포켓몬 도감</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Poppins for a cute, round look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ef4444; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc2626; 
+        }
+        
+        /* 로딩 스피너 애니메이션 */
+        .pokeball-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #ef4444;
+            border-bottom: 4px solid #fff;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+            position: relative;
+            background: linear-gradient(to bottom, #ef4444 50%, white 50%);
+        }
+        .pokeball-spinner::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background-color: white;
+            border: 2px solid #333;
+            border-radius: 50%;
+        }
+        .pokeball-spinner::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 4px;
+            background-color: #333;
+            transform: translateY(-50%);
+        }
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen text-gray-800 flex flex-col">
+
+    <!-- Header & Search Bar -->
+    <header class="bg-red-500 shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <!-- 몬스터볼 아이콘 (SVG) -->
+                    <svg viewBox="0 0 24 24" fill="white" class="w-8 h-8">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8h5.32c.36 1.76 1.93 3.12 3.84 3.12s3.48-1.36 3.84-3.12H20c0 4.41-3.59 8-8 8zm2.68-9.12c-.36-1.76-1.93-3.12-3.84-3.12H2.68C3.59 3.59 8 0 12 0s8.41 3.59 9.32 7.88h-5.32z" opacity="0.2"/>
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8h5.33c.32 1.5 1.57 2.67 3.1 3.03l.57.1.57-.1c1.53-.36 2.78-1.53 3.1-3.03h5.33c0 4.41-3.59 8-8 8zm0-7c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm6.67-4H15.1c-.32-1.5-1.57-2.67-3.1-3.03l-.57-.1-.57.1c-1.53.36-2.78 1.53-3.1 3.03H2.67C3.55 4.58 7.39 2 12 2s8.45 2.58 9.33 5z"/>
+                        <circle cx="12" cy="12" r="1.5" fill="white"/>
+                    </svg>
+                    <h1 class="text-2xl font-bold text-white tracking-wider">포켓몬 도감</h1>
+                </div>
+                <div class="relative w-full md:w-96">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="포켓몬 이름 검색 (영어)..." 
+                        class="w-full px-5 py-2.5 rounded-full border-none shadow-inner focus:outline-none focus:ring-4 focus:ring-red-300 text-gray-700 bg-white transition-all"
+                    >
+                    <svg class="w-5 h-5 absolute right-4 top-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 w-full">
+        
+        <!-- Loading State -->
+        <div id="loading" class="flex flex-col items-center justify-center h-64 gap-4">
+            <span class="pokeball-spinner"></span>
+            <p class="text-gray-500 font-semibold animate-pulse">도감 데이터를 불러오는 중...</p>
+        </div>
+
+        <!-- No Results State -->
+        <div id="noResults" class="hidden flex-col items-center justify-center h-64 gap-4">
+            <div class="text-6xl">😢</div>
+            <p class="text-xl text-gray-500 font-semibold">검색 결과가 없습니다.</p>
+        </div>
+
+        <!-- Pokedex Grid -->
+        <div id="pokedexGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 hidden">
+            <!-- Cards will be injected here by JavaScript -->
+        </div>
+
+    </main>
+
+    <script>
+        // 포켓몬 타입별 고유 색상 매핑
+        const typeColors = {
+            normal: '#A8A77A',
+            fire: '#EE8130',
+            water: '#6390F0',
+            electric: '#F7D02C',
+            grass: '#7AC74C',
+            ice: '#96D9D6',
+            fighting: '#C22E28',
+            poison: '#A33EA1',
+            ground: '#E2BF65',
+            flying: '#A890F0',
+            psychic: '#F95587',
+            bug: '#A6B91A',
+            rock: '#B6A136',
+            ghost: '#735797',
+            dragon: '#6F35FC',
+            dark: '#705746',
+            steel: '#B7B7CE',
+            fairy: '#D685AD'
+        };
+
+        // 데이터를 담을 전역 배열
+        let allPokemons = [];
+
+        // DOM Elements
+        const pokedexGrid = document.getElementById('pokedexGrid');
+        const loading = document.getElementById('loading');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+
+        // 앱 초기화
+        async function initApp() {
+            try {
+                // 1세대 포켓몬 리스트 151마리 호출
+                const response = await fetch('https://pokeapi.co/api/v2/pokemon?limit=151');
+                const data = await response.json();
+                
+                // 각 포켓몬의 상세 정보(이미지, 타입 등)를 병렬로 호출
+                const pokemonPromises = data.results.map(async (pokemon) => {
+                    const res = await fetch(pokemon.url);
+                    return res.json();
+                });
+
+                allPokemons = await Promise.all(pokemonPromises);
+                
+                // 데이터 로드 완료 처리
+                loading.classList.add('hidden');
+                pokedexGrid.classList.remove('hidden');
+                
+                displayPokemons(allPokemons);
+
+            } catch (error) {
+                console.error("포켓몬 데이터를 불러오는데 실패했습니다:", error);
+                loading.innerHTML = `<p class="text-red-500 font-bold">데이터를 불러오는데 실패했습니다. 새로고침 해주세요.</p>`;
+            }
+        }
+
+        // 포켓몬 카드 HTML 생성 함수
+        function createPokemonCard(pokemon) {
+            // 도감 번호 3자리 포맷팅 (예: 1 -> 001)
+            const id = String(pokemon.id).padStart(3, '0');
+            // 이름 첫 글자 대문자
+            const name = pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1);
+            // 공식 일러스트 사용 (없으면 기본 도트)
+            const imageUrl = pokemon.sprites.other['official-artwork'].front_default || pokemon.sprites.front_default;
+            
+            // 타입 태그 생성
+            const typeTags = pokemon.types.map(typeInfo => {
+                const typeName = typeInfo.type.name;
+                const color = typeColors[typeName] || '#777';
+                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white shadow-sm" style="background-color: ${color}">${typeName.toUpperCase()}</span>`;
+            }).join('');
+
+            // 카드 컨테이너의 주요 배경색을 첫 번째 타입에 맞춤 (투명도 적용)
+            const mainTypeColor = typeColors[pokemon.types[0].type.name] || '#eee';
+
+            return `
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden transform hover:-translate-y-1.5 border border-gray-100 flex flex-col h-full group cursor-pointer">
+                    <!-- 이미지 영역 -->
+                    <div class="relative flex justify-center items-center p-6 h-40" style="background: linear-gradient(to bottom, ${mainTypeColor}22, transparent);">
+                        <span class="absolute top-3 right-4 text-sm font-bold text-gray-400 opacity-60 group-hover:opacity-100 transition-opacity">#${id}</span>
+                        <img 
+                            src="${imageUrl}" 
+                            alt="${name}" 
+                            class="w-28 h-28 object-contain drop-shadow-md group-hover:scale-110 transition-transform duration-300 z-10"
+                            loading="lazy"
+                        >
+                    </div>
+                    <!-- 정보 영역 -->
+                    <div class="p-4 flex flex-col flex-grow items-center text-center bg-white">
+                        <h2 class="text-lg font-bold text-gray-800 mb-2 truncate w-full">${name}</h2>
+                        <div class="flex flex-wrap justify-center gap-1.5 mt-auto">
+                            ${typeTags}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 화면에 포켓몬 리스트 렌더링
+        function displayPokemons(pokemons) {
+            if (pokemons.length === 0) {
+                pokedexGrid.classList.add('hidden');
+                noResults.classList.remove('hidden');
+                noResults.classList.add('flex');
+            } else {
+                pokedexGrid.classList.remove('hidden');
+                noResults.classList.add('hidden');
+                noResults.classList.remove('flex');
+                
+                const htmlString = pokemons.map(pokemon => createPokemonCard(pokemon)).join('');
+                pokedexGrid.innerHTML = htmlString;
+            }
+        }
+
+        // 검색 이벤트 리스너 설정
+        searchInput.addEventListener('input', (e) => {
+            const searchString = e.target.value.toLowerCase().trim();
+            
+            // 이름으로 필터링
+            const filteredPokemons = allPokemons.filter(pokemon => {
+                return pokemon.name.toLowerCase().includes(searchString);
+            });
+            
+            displayPokemons(filteredPokemons);
+        });
+
+        // 앱 시작
+        initApp();
+    </script>
+</body>
+</html>
