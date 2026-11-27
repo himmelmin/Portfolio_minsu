@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | [도서 라벨 탐지와 청구기호 OCR](https://himmelmin.github.io/Portfolio_minsu/library-detection.html) | 2026.11.05 · 팀 7명 · 라벨 탐지와 OCR 담당 | 서가 사진 67장·라벨 주석 421개. 학습 중 검증에 사용한 21장의 탐지 mAP50은 0.916, mAP50–95는 0.682. OCR 정답 비교와 독립 최종 테스트는 아직 없음 |
 | [드론 객체 추적 제어](https://himmelmin.github.io/Portfolio_minsu/drone-tracking.html) | 팀 4명 · 객체 탐지와 드론 제어 담당 | YOLOv3-tiny 탐지 결과를 Tello 좌우 이동 명령에 연결. 추적 정확도와 비행 안정성은 정량 평가 전 |
-| [AutoCar 3G 자율주행](https://himmelmin.github.io/Portfolio_minsu/robot-vehicle.html) | 2026.09.21 · 팀 6명 · Ubuntu·Webots·MuJoCo 환경 구성, 실차 연결·주행 테스트 | 무선 연결·키보드 주행·LiDAR 입력과 간단한 실차 주행 확인. MuJoCo A→B 이동은 진행 중. 카메라·센서 확장과 차량 3대 강화학습 실험은 향후 계획 |
+| [AutoCar 3G 자율주행](https://himmelmin.github.io/Portfolio_minsu/robot-vehicle.html) | 2026.09.21 · 팀 6명 · 실차 연결·주행 테스트, Webots 초기 구동 확인 | 현재 MuJoCo를 주 시뮬레이션 환경으로 사용하며 A→B 이동을 실험 중. 카메라·센서 확장과 차량 3대 강화학습 실험은 향후 계획 |
 
 ## 구성
 
