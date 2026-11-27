@@ -3,78 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c172b">
-  <meta name="description" content="인공지능학과 성민수의 포트폴리오. 배움과 작업을 차곡차곡 기록합니다.">
-  <title>성민수 | AI Portfolio</title>
+  <meta name="theme-color" content="#0b1114">
+  <meta name="description" content="성민수의 AI·소프트웨어 포트폴리오. 프로젝트, 사용 기술, 수상 및 교육 이수 기록을 소개합니다.">
+  <title>성민수 — AI & Software Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="awards.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="shell header-inner">
-      <a class="wordmark" href="#top" aria-label="성민수 포트폴리오 홈">MINSU<span class="wordmark-dot">.</span></a>
-      <nav aria-label="주 메뉴"><a href="#about">소개</a><a href="#awards">수상</a><a href="#work">작업</a><a href="#contact">연락</a></nav>
-      <a class="header-link" href="https://github.com/himmelmin" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="brand" href="#top" aria-label="성민수 포트폴리오 처음으로"><span class="brand-mark">M<span>/</span></span><span class="brand-text">MINSU SEONG<br><small>AI · SOFTWARE</small></span></a>
+      <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="주 메뉴"><a href="#work">프로젝트</a><a href="#about">소개</a><a href="#awards">수상</a><a href="#learning">교육</a><a href="#contact">연락</a></nav>
+      <a class="header-github" href="https://github.com/himmelmin" target="_blank" rel="noopener noreferrer">GITHUB</a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> AI STUDENT · PORTFOLIO</p>
-          <h1>배우고 만들며,<br><em>다음을 탐색합니다.</em></h1>
-          <p class="hero-description">안녕하세요. 인공지능학과 성민수입니다. 이곳에 공부한 내용과 직접 만든 작업을 하나씩 기록합니다.</p>
-          <div class="hero-actions"><a class="button button-primary" href="#work">작업 보기</a><a class="button button-outline" href="#about">소개 보기</a></div>
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="visual-grid"></div>
-          <div class="visual-orbit orbit-one"></div>
-          <div class="visual-orbit orbit-two"></div>
-          <div class="visual-core"><span class="core-initials">SM</span><span class="core-caption">CURIOUS BY DESIGN</span></div>
-          <span class="visual-note note-top">AI · IDEAS · CODE</span>
-          <span class="visual-note note-bottom">LEARNING IN PUBLIC</span>
-          <span class="visual-star star-one">✳</span><span class="visual-star star-two">✦</span>
-        </div>
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span> PORTFOLIO / 2026</p>
+        <h1 id="hero-title">생각을 코드로<span class="punctuation">,</span><br><span class="outline-word">코드를 현실로</span><span class="punctuation">.</span></h1>
+        <p class="hero-intro">안녕하세요. 인공지능학과 성민수입니다. 컴퓨터 비전과 소프트웨어를 통해 아이디어가 실제로 작동하는 순간을 만들어 갑니다.</p>
+        <div class="hero-actions"><a class="button button-lime" href="#work">프로젝트 살펴보기</a><a class="button button-ghost" href="#awards">도전의 기록 보기</a></div>
+        <div class="hero-footnote"><span>SCROLL TO EXPLORE</span><span class="footnote-line" aria-hidden="true"></span><span>01 / 05</span></div>
+      </div>
+      <div class="hero-art" aria-label="입력, 탐지, 실행의 흐름을 표현한 그래픽" role="img">
+        <div class="art-grid"></div><div class="art-ring art-ring-one"></div><div class="art-ring art-ring-two"></div>
+        <div class="art-card art-card-main"><div class="art-card-head"><span class="art-dots">● ● ●</span><span>VISION.EXE</span></div><div class="scan-field"><div class="scan-frame"><span class="scan-target">01</span></div><span class="scan-cross cross-one">+</span><span class="scan-cross cross-two">+</span><div class="scan-line"></div></div><div class="art-card-bottom"><span>OBJECT DETECTED</span><strong>READY</strong></div></div>
+        <div class="art-float art-float-top"><span>INPUT</span><strong>IMAGE_001</strong></div><div class="art-float art-float-bottom"><span>OUTPUT</span><strong>IDEA → ACTION</strong></div>
+        <span class="art-coordinate coordinate-one">{ 35.2, 128.8 }</span><span class="art-coordinate coordinate-two">[ SYSTEM READY ]</span>
       </div>
     </section>
 
-    <section class="about shell section" id="about" aria-labelledby="about-title">
-      <div class="section-head"><span class="section-kicker">ABOUT</span><h2 id="about-title">안녕하세요,<br>성민수입니다<span class="accent">.</span></h2></div>
-      <div class="about-copy"><p class="lead">인공지능학과에서 배우고 있습니다.</p><p>새로운 개념을 이해하고 직접 구현해 보며 배움을 쌓아가고 있습니다. 이 포트폴리오는 앞으로 완성할 프로젝트와 그 과정을 담는 공간입니다.</p><div class="about-tags" aria-label="관심 주제"><span>인공지능</span><span>개발</span><span>프로젝트 기록</span></div></div>
-    </section>
+    <div class="ticker" aria-label="관심 분야"><div class="ticker-track" aria-hidden="true"><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>COMPUTER VISION</span><i>✳</i><span>SOFTWARE DEVELOPMENT</span><i>✳</i><span>ROBOTICS</span><i>✳</i><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>COMPUTER VISION</span><i>✳</i><span>SOFTWARE DEVELOPMENT</span><i>✳</i><span>ROBOTICS</span><i>✳</i></div></div>
 
-    <section class="awards-section section" id="awards" aria-labelledby="awards-title">
-      <div class="shell awards-layout">
-        <div class="awards-heading"><span class="section-kicker">AWARDS</span><h2 id="awards-title">수상 경력<span class="accent">.</span></h2><p>도전하며 쌓아 온 기록입니다.</p></div>
-        <ol class="awards-list">
-          <li class="award"><span class="award-year">2022</span><div class="award-detail"><h3>전라북도 대학생 디지털 창의인재 경진대회</h3><p><strong>장려상</strong><span>팀 수상</span></p></div></li>
-          <li class="award"><span class="award-year">2022</span><div class="award-detail"><h3>인공지능 학습용 데이터 해커톤대회</h3><p><strong>장려상</strong><span>팀 수상 · 인터페이스별 고빈도 오류 교정 데이터</span></p></div></li>
-          <li class="award"><span class="award-year">2023</span><div class="award-detail"><h3>제3회 CDS 빅데이터 경진대회</h3><p><strong>장려상</strong><span>개인 수상</span></p></div></li>
-          <li class="award"><span class="award-year">2023</span><div class="award-detail"><h3>AI 융합 문제발굴 산학연계 해커톤</h3><p><strong>동상</strong><span>팀 수상</span></p></div></li>
-        </ol>
+    <section class="section work-section shell" id="work" aria-labelledby="work-title">
+      <div class="section-header" data-reveal><div><p class="section-label"><span>01</span> SELECTED WORK</p><h2 id="work-title">만든 것으로<br><em>이야기합니다.</em></h2></div><p class="section-description">확인 가능한 프로젝트에서 구현한 부분을 중심으로 정리했습니다. 진행 단계가 다른 작업은 구분해 표시합니다.</p></div>
+      <div class="project-list">
+        <article class="project project-library" data-reveal><div class="project-visual visual-library" aria-hidden="true"><div class="book-spines"><span>AI</span><span>VISION</span><span>DATA</span><span>OCR</span><span>CODE</span></div><div class="visual-bounding-box"><span>BOOK LABEL</span><strong>LABEL</strong></div><div class="visual-corner visual-corner-top"></div><div class="visual-corner visual-corner-bottom"></div><small>DETECTION / OCR / EXPORT</small></div><div class="project-info"><p class="project-index">PROJECT 01 <span>COMPUTER VISION</span></p><h3>AI 기반 도서 라벨 탐지</h3><p>YOLO로 책등 라벨을 탐지하고 EasyOCR로 청구기호를 읽는 파이프라인을 구현했습니다. 오배열 판정은 다음 단계입니다.</p><ul class="tag-list" aria-label="사용 기술"><li>Python</li><li>YOLO</li><li>EasyOCR</li></ul><a class="project-link" href="https://himmelmin.github.io/webprogramming/%ED%8F%AC%ED%86%A0%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EC%82%AC%EC%9D%B4%ED%8A%B8.html#/projects/library-detection">프로젝트 자세히 보기</a></div></article>
+        <article class="project project-drone" data-reveal><div class="project-visual visual-drone" aria-hidden="true"><div class="drone-orbit drone-orbit-one"></div><div class="drone-orbit drone-orbit-two"></div><div class="drone-core"><div class="drone-arm arm-a"></div><div class="drone-arm arm-b"></div><div class="drone-body">M</div></div><div class="drone-reticle"></div><span class="drone-code">TRACKING_TARGET: ACTIVE</span><span class="drone-coord">X: 0482<br>Y: 0261</span></div><div class="project-info"><p class="project-index">PROJECT 02 <span>ROBOTICS</span></p><h3>드론 객체 추적 제어</h3><p>YOLOv3-tiny 탐지 상자의 중심 좌표를 기준으로 Tello 드론에 좌우 이동 명령을 보내는 Python 프로젝트입니다.</p><ul class="tag-list" aria-label="사용 기술"><li>Python</li><li>OpenCV DNN</li><li>DJITelloPy</li></ul><a class="project-link" href="https://himmelmin.github.io/webprogramming/%ED%8F%AC%ED%86%A0%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EC%82%AC%EC%9D%B4%ED%8A%B8.html#/projects/drone-object-tracking">프로젝트 자세히 보기</a></div></article>
+        <article class="project project-dex" data-reveal><div class="project-visual visual-dex" aria-hidden="true"><div class="dex-disc"><div class="dex-disc-inner"></div></div><div class="dex-card"><span>NO. 001</span><strong>POKÉDEX</strong><span>151 ENTRIES</span></div><span class="dex-symbol">✳</span></div><div class="project-info"><p class="project-index">PROJECT 03 <span>WEB DEVELOPMENT</span></p><h3>1세대 포켓몬 도감</h3><p>포켓몬 151마리의 정보를 불러와 카드로 보여주고 영어 이름으로 검색할 수 있는 웹 프로젝트입니다.</p><ul class="tag-list" aria-label="사용 기술"><li>HTML</li><li>JavaScript</li><li>PokéAPI</li></ul><a class="project-link" href="https://himmelmin.github.io/Portfolio_minsu/pokedex.html">도감 열어보기</a></div></article>
       </div>
+      <div class="next-project" data-reveal><span class="next-symbol">+</span><p>자율주행 시뮬레이션은 구현 자료가 확인되면 이곳에 추가하겠습니다.</p><span class="next-state">NEXT IN LINE</span></div>
     </section>
 
-    <section class="work-section section" id="work" aria-labelledby="work-title">
-      <div class="shell">
-        <div class="work-heading"><div><span class="section-kicker">WORK</span><h2 id="work-title">만든 것과<br>만들어 갈 것<span class="accent">.</span></h2></div><p>대표 프로젝트는 정리되는 대로 이곳에 추가할 예정입니다.</p></div>
-        <div class="work-grid">
-          <article class="project-card project-live">
-            <div class="project-art" aria-hidden="true"><div class="dex-panel"><div class="dex-top"><span>● ● ●</span><span>POKÉDEX</span></div><div class="dex-symbol">◉</div><div class="dex-lines"><i></i><i></i><i></i></div></div></div>
-            <div class="project-body"><div class="project-meta"><span>공개된 작업</span><span>WEB PROJECT</span></div><h3>1세대 포켓몬 도감</h3><p>공개 저장소에 있는 웹 프로젝트입니다. 포켓몬 151마리의 정보를 불러오고 이름으로 검색할 수 있습니다.</p><a class="text-link" href="https://github.com/himmelmin/Portfolio_minsu/blob/main/pokedex.html" target="_blank" rel="noopener noreferrer">코드 보기 <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="project-card project-next"><div class="next-icon" aria-hidden="true">＋</div><div><span class="project-meta">COMING NEXT</span><h3>다음 프로젝트</h3><p>새로운 작업이 완성되면 이곳에 과정과 결과를 함께 소개하겠습니다.</p></div></article>
-        </div>
-      </div>
-    </section>
+    <section class="about-section section" id="about" aria-labelledby="about-title"><div class="shell about-layout"><div data-reveal><p class="section-label"><span>02</span> ABOUT & STACK</p><h2 id="about-title">탐구하고<span class="punctuation">,</span><br>구현으로<br><em>확인합니다.</em></h2></div><div class="about-content" data-reveal><p class="about-lead">인공지능과 소프트웨어 개발을 공부하며, 문제를 이해하고 작동하는 흐름으로 만드는 데 관심을 두고 있습니다.</p><p>도서 라벨 탐지와 OCR, 드론 객체 추적 제어 등 직접 확인할 수 있는 프로젝트를 이곳에 기록합니다. 자율주행 시뮬레이션은 자료가 준비되면 추가할 예정입니다.</p><div class="stack-block"><div class="stack-heading"><span>TOOLS IN PROJECTS</span><span>[ VERIFIED ]</span></div><ul class="stack-list"><li>Python</li><li>YOLO</li><li>EasyOCR</li><li>OpenCV</li><li>DJITelloPy</li><li>Pillow</li><li>OpenPyXL</li></ul></div></div></div></section>
 
-    <section class="contact shell section" id="contact" aria-labelledby="contact-title"><span class="section-kicker">CONTACT</span><div class="contact-inner"><h2 id="contact-title">함께 이야기해요<span class="accent">.</span></h2><p>프로젝트와 학습 기록은 GitHub에서 확인할 수 있습니다.</p><a class="button button-primary" href="https://github.com/himmelmin" target="_blank" rel="noopener noreferrer">GitHub 방문하기</a></div></section>
+    <section class="section awards-section shell" id="awards" aria-labelledby="awards-title"><div class="section-header" data-reveal><div><p class="section-label"><span>03</span> ACHIEVEMENTS</p><h2 id="awards-title">도전의<br><em>기록.</em></h2></div><p class="section-description">팀으로 함께한 도전과 개인 수상을 연도별로 모았습니다.</p></div><ol class="award-list"><li class="award-item" data-reveal><span class="award-year">2022</span><span class="award-marker" aria-hidden="true">✳</span><div><h3>전라북도 대학생 디지털 창의인재 경진대회</h3><p>팀 수상</p></div><strong>장려상</strong></li><li class="award-item" data-reveal><span class="award-year">2022</span><span class="award-marker" aria-hidden="true">✳</span><div><h3>인공지능 학습용 데이터 해커톤대회</h3><p>팀 수상 · 인터페이스별 고빈도 오류 교정 데이터</p></div><strong>장려상</strong></li><li class="award-item" data-reveal><span class="award-year">2023</span><span class="award-marker" aria-hidden="true">✳</span><div><h3>제3회 CDS 빅데이터 경진대회</h3><p>개인 수상</p></div><strong>장려상</strong></li><li class="award-item" data-reveal><span class="award-year">2023</span><span class="award-marker" aria-hidden="true">✳</span><div><h3>AI 융합 문제발굴 산학연계 해커톤</h3><p>팀 수상</p></div><strong>동상</strong></li></ol></section>
+
+    <section class="learning-section section" id="learning" aria-labelledby="learning-title"><div class="shell"><div class="section-header" data-reveal><div><p class="section-label"><span>04</span> CERTIFICATES</p><h2 id="learning-title">배움은<br><em>계속됩니다.</em></h2></div><p class="section-description">새로운 분야를 배우며 쌓아 온 교육 이수 기록입니다.</p></div><div class="learning-grid"><article class="learning-card" data-reveal><span class="learning-year">2026 / CANADA</span><span class="learning-glyph" aria-hidden="true">✳</span><h3>Machine Learning Program</h3><p>University of Toronto · C-MORE</p><small>2026.07.06–07.17</small></article><article class="learning-card" data-reveal><span class="learning-year">2023 / MALAYSIA</span><span class="learning-glyph" aria-hidden="true">◇</span><h3>Intensive English Course</h3><p>Universiti Teknologi Malaysia · UTMSPACE</p><small>2023.05.08–07.06</small></article><article class="learning-card" data-reveal><span class="learning-year">2022 / KOREA</span><span class="learning-glyph" aria-hidden="true">⌘</span><h3>제1회 CO-Week Academy</h3><p>한국연구재단 · 산업교육센터</p><small>2022.12.26–12.29</small></article></div></div></section>
+
+    <section class="contact-section section shell" id="contact" aria-labelledby="contact-title" data-reveal><div class="contact-top"><p class="section-label"><span>05</span> CONTACT</p><span>LET'S CONNECT</span></div><h2 id="contact-title">다음 이야기를<br><em>함께 만들어요.</em></h2><p>프로젝트와 개발 기록은 GitHub에서 확인할 수 있습니다.</p><a class="button button-lime" href="https://github.com/himmelmin" target="_blank" rel="noopener noreferrer">GitHub에서 만나기</a></section>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><span>© 2026 성민수</span><a href="#top">맨 위로</a></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" href="#top">M/ <span>SEONG MINSU</span></a><p>© 2026 성민수 · AI & Software Portfolio</p><a href="#top">맨 위로</a></div></footer>
 </body>
 </html>
