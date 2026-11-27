@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1114">
+  <meta name="description" content="성민수의 AI 기반 도서 라벨 탐지 프로젝트 상세 기록. YOLO 탐지와 EasyOCR 청구기호 인식 과정을 소개합니다.">
+  <title>AI 기반 도서 라벨 탐지 — 성민수</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="case-study.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header" id="top"><div class="shell header-inner">
+    <a class="brand" href="index.html" aria-label="성민수 포트폴리오 처음으로"><span class="brand-mark">M<span>/</span></span><span class="brand-text">MINSU SEONG<br><small>AI · SOFTWARE</small></span></a>
+    <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="주 메뉴"><a href="index.html#work">프로젝트</a><a href="index.html#about">소개</a><a href="index.html#awards">수상</a><a href="index.html#learning">교육</a><a href="index.html#contact">연락</a></nav>
+    <a class="header-github" href="https://github.com/himmelmin" target="_blank" rel="noopener noreferrer">GITHUB</a>
+  </div></header>
+
+  <main id="main">
+    <div class="shell case-back-wrap"><a class="case-back" href="index.html#work">프로젝트 목록으로</a></div>
+    <section class="case-hero shell" aria-labelledby="case-title"><div class="case-intro">
+      <p class="section-label"><span>PROJECT 01</span> COMPUTER VISION</p>
+      <h1 id="case-title">책등에서<br><em>정보를 읽다.</em></h1>
+      <p class="case-subtitle">AI 기반 도서 라벨 탐지 · 청구기호 OCR</p>
+      <p class="case-summary">서가 사진에서 책등의 청구기호 라벨을 찾고, 잘라낸 영역을 확대해 글자를 읽는 파이프라인을 구현했습니다. 실제 서가 순서와 비교하는 오배열 판정은 다음 단계입니다.</p>
+      <ul class="tag-list" aria-label="사용 기술"><li>Python</li><li>Ultralytics YOLO</li><li>EasyOCR</li><li>Pillow</li><li>OpenPyXL</li></ul>
+    </div><div class="case-art"><div class="project-visual visual-library" aria-label="책등 라벨 탐지를 상징하는 그래픽" role="img"><div class="book-spines" aria-hidden="true"><span>AI</span><span>VISION</span><span>DATA</span><span>OCR</span><span>CODE</span></div><div class="visual-bounding-box" aria-hidden="true"><span>BOOK LABEL</span><strong>LABEL</strong></div><div class="visual-corner visual-corner-top"></div><div class="visual-corner visual-corner-bottom"></div><small>DETECTION / OCR / EXPORT</small></div></div></section>
+
+    <div class="case-strip"><div class="shell case-strip-inner"><span>INPUT <b>서가 사진</b></span><span>DETECT <b>책등 라벨</b></span><span>READ <b>청구기호</b></span><span>EXPORT <b>결과 파일</b></span></div></div>
+
+    <section class="case-section shell" aria-labelledby="overview-title"><div class="case-section-label"><span>01 / OVERVIEW</span><h2 id="overview-title">프로젝트 개요</h2></div><div class="case-section-content"><p class="case-lead">오배열을 확인하기 위한 첫 단계는 책등의 청구기호를 이미지에서 안정적으로 읽는 것입니다.</p><p>사진에서 라벨 위치를 탐지하고, 상자별 영역을 잘라 OCR을 수행합니다. 현재 확인되는 구현 범위는 라벨 탐지와 청구기호 추출입니다.</p><div class="case-callout"><strong>현재 범위</strong><p>오배열 여부를 자동으로 판정하는 기능과 OCR 정답 기준 정확도는 아직 확인되지 않았습니다.</p></div></div></section>
+
+    <section class="case-section shell" aria-labelledby="flow-title"><div class="case-section-label"><span>02 / PIPELINE</span><h2 id="flow-title">작동 흐름</h2></div><div class="case-section-content"><ol class="case-flow"><li><span>01</span><p>서가 사진 입력</p></li><li><span>02</span><p>YOLO 단일 클래스 <code>book_label</code> 탐지</p></li><li><span>03</span><p>상자별 이미지 자르기와 작은 라벨 확대</p></li><li><span>04</span><p>EasyOCR 한글·영문 인식 및 줄 정렬</p></li><li><span>05</span><p>청구기호 출력과 이미지·JSON·Excel 저장</p></li></ol></div></section>
+
+    <section class="case-section shell" aria-labelledby="build-title"><div class="case-section-label"><span>03 / IMPLEMENTATION</span><h2 id="build-title">구현한 기능</h2></div><div class="case-section-content"><ul class="case-feature-list"><li>사진 한 장 또는 폴더 단위 입력</li><li>탐지 상자의 위치와 신뢰도가 표시된 이미지 저장</li><li>OCR 줄을 위에서 아래로 정렬하고 라벨의 불필요한 <code>200</code>·<code>0</code> 표시 제거</li><li>사진과 라벨별 OCR 결과를 Excel로 내보내기</li></ul><p class="case-small-note">원본 사진 67장을 촬영 묶음 기준으로 학습 46장·검증 21장으로 분할해 학습한 기록이 있습니다.</p></div></section>
+
+    <section class="case-section shell" aria-labelledby="challenge-title"><div class="case-section-label"><span>04 / CHALLENGES</span><h2 id="challenge-title">문제와 접근</h2></div><div class="case-section-content case-challenges"><article class="case-challenge"><span>CHALLENGE 01</span><h3>작은 라벨의 흐린 글자</h3><p>잘라낸 라벨이 너무 작으면 OCR에 전달하기 전 Lanczos 보간으로 확대합니다.</p></article><article class="case-challenge"><span>CHALLENGE 02</span><h3>청구기호에 섞이는 표시</h3><p>OCR 줄을 위치 순으로 정렬한 뒤 양 끝의 <code>200</code>·<code>0</code> 표시만 제거합니다.</p></article></div></section>
+
+    <section class="case-section shell" aria-labelledby="result-title"><div class="case-section-label"><span>05 / RESULTS</span><h2 id="result-title">결과와 다음 단계</h2></div><div class="case-section-content"><p>50 epoch 학습 로그의 마지막 행에서 라벨 탐지 <strong>mAP50 0.916</strong>이 기록됐습니다. 이 수치는 학습 중 사용한 검증 사진 21장 기준이며, 독립적인 최종 테스트 성능은 아닙니다.</p><div class="case-next"><h3>다음에 할 일</h3><ul><li>청구기호 정답 데이터와 OCR 출력의 일치도 평가</li><li>읽어 낸 청구기호를 서가 순서와 비교하는 오배열 판정 로직 구현</li><li>오탐지·미탐지 사례 분석과 모델 개선</li></ul></div></div></section>
+
+    <div class="case-outro shell"><span>NEXT PROJECT</span><a href="drone-tracking.html">드론 객체 추적 제어</a><a class="case-back" href="index.html#work">프로젝트 목록으로</a></div>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" href="index.html">M/ <span>SEONG MINSU</span></a><p>© 2026 성민수 · AI & Software Portfolio</p><a href="#top">맨 위로</a></div></footer>
+</body>
+</html>
