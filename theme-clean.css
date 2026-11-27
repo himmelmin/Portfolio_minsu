@@ -43,6 +43,7 @@ a:focus-visible,button:focus-visible{outline-color:#2d65d2}
 .site-footer{background:#fff;border-top:1px solid #dce4ef}.footer-inner{color:#74849b}.footer-brand{color:var(--blue)}.footer-brand span{color:#647791}.footer-inner>a:last-child:hover{color:var(--blue)}
 .case-back{color:#557199;border-color:#a9bedf}.case-back:hover{color:var(--blue);border-color:var(--blue)}
 .case-intro h1{color:var(--ink)}.case-intro h1 em{color:var(--blue)}.case-subtitle{color:#294b81}.case-summary{color:var(--muted)}
+.case-meta{margin-top:18px;color:#3c5f9b;font-size:.88rem;font-weight:700;line-height:1.6;word-break:keep-all}
 .case-art{border-color:#c6d6eb;box-shadow:18px 18px 0 #e4edf9;border-radius:10px}
 .case-strip{background:#e8f0fc;border-color:#c9d9ef}.case-strip-inner span,.case-strip-inner span:first-child,.case-strip-inner span:nth-child(3),.case-strip-inner span:nth-child(4){border-color:#c9d9ef}.case-strip-inner span{color:var(--blue)}.case-strip-inner b{color:var(--ink)}
 .case-section{border-color:#d6e0ed}.case-section-label>span{color:var(--blue)}.case-section h2{color:var(--ink)}.case-section-content{color:var(--muted)}.case-section-content strong{color:#284c91}.case-lead{color:var(--ink)}
