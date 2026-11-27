@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f9fc">
-  <meta name="description" content="성민수의 AI 기반 도서 라벨 탐지 프로젝트 상세 기록. YOLO 탐지와 EasyOCR 청구기호 인식 과정을 소개합니다.">
+  <meta name="description" content="성민수의 도서 라벨 탐지 프로젝트. 서가 사진 67장과 라벨 주석 421개로 학습하고, YOLO 탐지·EasyOCR 인식·엑셀 결과 저장 과정을 소개합니다.">
   <title>AI 기반 도서 라벨 탐지 — 성민수</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
       <p class="section-label"><span>PROJECT 01</span> COMPUTER VISION</p>
       <h1 id="case-title">책등에서<br><em>정보를 읽다.</em></h1>
       <p class="case-subtitle">AI 기반 도서 라벨 탐지 · 청구기호 OCR</p>
-      <p class="case-summary">서가 사진에서 책등의 청구기호 라벨을 찾고, 잘라낸 영역을 확대해 글자를 읽는 파이프라인을 구현했습니다. 실제 서가 순서와 비교하는 오배열 판정은 다음 단계입니다.</p>
+      <p class="case-summary">서가 사진에서 책등의 청구기호 라벨을 찾고 글자를 읽어 결과 파일로 정리했습니다. 사진 67장에 라벨 421개를 주석으로 만들고, 탐지·OCR·엑셀 출력까지 연결했습니다.</p>
       <ul class="tag-list" aria-label="사용 기술"><li>Python</li><li>Ultralytics YOLO</li><li>EasyOCR</li><li>Pillow</li><li>OpenPyXL</li></ul>
     </div><div class="case-art"><div class="project-visual media-visual media-library"><img src="assets/library-detection-result.png" alt="실제 서가 사진에서 책등 청구기호 라벨 여덟 개를 탐지 상자로 표시한 결과"><span class="media-label">ACTUAL DETECTION RESULT</span></div></div></section>
 
@@ -38,15 +38,19 @@
 
     <figure class="case-evidence shell"><img src="assets/library-detection-result.png" alt="실제 책등 라벨 탐지 결과. 초록색 상자와 번호, 신뢰도가 여덟 개 라벨에 표시되어 있다" loading="lazy"><figcaption>실제 서가 사진의 라벨 탐지 결과 · 초록색 상자는 탐지 위치와 신뢰도를 표시합니다.</figcaption></figure>
 
-    <section class="case-section shell" aria-labelledby="overview-title"><div class="case-section-label"><span>01 / OVERVIEW</span><h2 id="overview-title">프로젝트 개요</h2></div><div class="case-section-content"><p class="case-lead">오배열을 확인하기 위한 첫 단계는 책등의 청구기호를 이미지에서 안정적으로 읽는 것입니다.</p><p>사진에서 라벨 위치를 탐지하고, 상자별 영역을 잘라 OCR을 수행합니다. 현재 확인되는 구현 범위는 라벨 탐지와 청구기호 추출입니다.</p><div class="case-callout"><strong>현재 범위</strong><p>오배열 여부를 자동으로 판정하는 기능과 OCR 정답 기준 정확도는 아직 확인되지 않았습니다.</p></div></div></section>
+    <section class="case-section shell" aria-labelledby="overview-title"><div class="case-section-label"><span>01 / OVERVIEW</span><h2 id="overview-title">프로젝트 개요</h2></div><div class="case-section-content"><p class="case-lead">서가에서 책의 위치를 확인하기 위해 먼저 책등의 청구기호를 사진에서 읽는 작업입니다.</p><p>YOLO로 라벨 위치를 찾고, 각 라벨을 잘라 EasyOCR로 읽습니다. 사진 한 장 또는 폴더를 입력할 수 있으며, 탐지 상자가 표시된 이미지와 청구기호 목록을 저장할 수 있습니다.</p><div class="case-callout"><strong>현재 범위</strong><p>라벨 탐지와 청구기호 인식·결과 저장까지 구현했습니다. 읽어 낸 청구기호로 오배열 여부를 자동 판정하는 기능은 아직 구현 단계가 아닙니다.</p></div></div></section>
 
-    <section class="case-section shell" aria-labelledby="flow-title"><div class="case-section-label"><span>02 / PIPELINE</span><h2 id="flow-title">작동 흐름</h2></div><div class="case-section-content"><ol class="case-flow"><li><span>01</span><p>서가 사진 입력</p></li><li><span>02</span><p>YOLO 단일 클래스 <code>book_label</code> 탐지</p></li><li><span>03</span><p>상자별 이미지 자르기와 작은 라벨 확대</p></li><li><span>04</span><p>EasyOCR 한글·영문 인식 및 줄 정렬</p></li><li><span>05</span><p>청구기호 출력과 이미지·JSON·Excel 저장</p></li></ol></div></section>
+    <section class="case-section shell" aria-labelledby="data-title"><div class="case-section-label"><span>02 / DATA &amp; TRAINING</span><h2 id="data-title">데이터와 학습</h2></div><div class="case-section-content"><p class="case-lead">원본 서가 사진 67장에 책등 라벨 상자 421개를 주석으로 만들었습니다.</p><p>같은 촬영 묶음이 양쪽에 섞이지 않도록 사진을 묶음 단위로 분할해 학습 46장, 검증 21장으로 구성했습니다. 단일 <code>book_label</code> 클래스를 YOLO26n 시작 가중치로 50 epoch, 이미지 크기 960으로 학습했습니다.</p><p class="case-small-note">프로젝트 코드의 폴더명은 <code>test</code>이지만 학습 중 검증에 사용됐습니다. 독립적인 최종 테스트 세트는 아닙니다.</p></div></section>
 
-    <section class="case-section shell" aria-labelledby="build-title"><div class="case-section-label"><span>03 / IMPLEMENTATION</span><h2 id="build-title">구현한 기능</h2></div><div class="case-section-content"><ul class="case-feature-list"><li>사진 한 장 또는 폴더 단위 입력</li><li>탐지 상자의 위치와 신뢰도가 표시된 이미지 저장</li><li>OCR 줄을 위에서 아래로 정렬하고 라벨의 불필요한 <code>200</code>·<code>0</code> 표시 제거</li><li>사진과 라벨별 OCR 결과를 Excel로 내보내기</li></ul><p class="case-small-note">원본 사진 67장을 촬영 묶음 기준으로 학습 46장·검증 21장으로 분할해 학습한 기록이 있습니다.</p></div></section>
+    <section class="case-section shell" aria-labelledby="flow-title"><div class="case-section-label"><span>03 / PIPELINE</span><h2 id="flow-title">작동 흐름</h2></div><div class="case-section-content"><ol class="case-flow"><li><span>01</span><p>서가 사진 한 장 또는 폴더 입력</p></li><li><span>02</span><p>YOLO로 책등 라벨 상자 탐지</p></li><li><span>03</span><p>상자별 영역을 자르고 폭 300px 미만의 라벨은 확대</p></li><li><span>04</span><p>EasyOCR 한글·영문 인식 결과를 위에서 아래로 정렬</p></li><li><span>05</span><p>라벨 상단 <code>200</code>·하단 <code>0</code> 표시를 제외하고 결과 저장</p></li></ol></div></section>
 
-    <section class="case-section shell" aria-labelledby="challenge-title"><div class="case-section-label"><span>04 / CHALLENGES</span><h2 id="challenge-title">문제와 접근</h2></div><div class="case-section-content case-challenges"><article class="case-challenge"><span>CHALLENGE 01</span><h3>작은 라벨의 흐린 글자</h3><p>잘라낸 라벨이 너무 작으면 OCR에 전달하기 전 Lanczos 보간으로 확대합니다.</p></article><article class="case-challenge"><span>CHALLENGE 02</span><h3>청구기호에 섞이는 표시</h3><p>OCR 줄을 위치 순으로 정렬한 뒤 양 끝의 <code>200</code>·<code>0</code> 표시만 제거합니다.</p></article></div></section>
+    <section class="case-section shell" aria-labelledby="build-title"><div class="case-section-label"><span>04 / IMPLEMENTATION</span><h2 id="build-title">구현한 기능</h2></div><div class="case-section-content"><ul class="case-feature-list"><li>단일 사진·폴더 입력과 탐지 신뢰도 기준 설정</li><li>라벨 위치·신뢰도가 표시된 PNG와 OCR 결과 JSON 저장</li><li>작은 라벨을 Lanczos 보간으로 확대하고 OCR 줄 순서 정리</li><li>라벨 사진, 인식 텍스트, YOLO·OCR 신뢰도, 위치를 엑셀로 저장</li></ul></div></section>
 
-    <section class="case-section shell" aria-labelledby="result-title"><div class="case-section-label"><span>05 / RESULTS</span><h2 id="result-title">결과와 다음 단계</h2></div><div class="case-section-content"><p>50 epoch 학습 로그의 마지막 행에서 라벨 탐지 <strong>mAP50 0.916</strong>이 기록됐습니다. 이 수치는 학습 중 사용한 검증 사진 21장 기준이며, 독립적인 최종 테스트 성능은 아닙니다.</p><div class="case-next"><h3>다음에 할 일</h3><ul><li>청구기호 정답 데이터와 OCR 출력의 일치도 평가</li><li>읽어 낸 청구기호를 서가 순서와 비교하는 오배열 판정 로직 구현</li><li>오탐지·미탐지 사례 분석과 모델 개선</li></ul></div></div></section>
+    <section class="case-section shell" aria-labelledby="output-title"><div class="case-section-label"><span>05 / ACTUAL OUTPUT</span><h2 id="output-title">실제 출력 예시</h2></div><div class="case-section-content"><p>검증 사진 21장에서 탐지된 라벨 183개의 사진과 OCR 출력을 정리한 검토용 엑셀 화면입니다. 원 청구기호 정답 칸은 아직 비어 있어 OCR 정확도나 유사율 결과로 해석할 수 없습니다.</p><figure class="case-inline-figure"><img src="assets/library-ocr-review.png" alt="실제 OCR 검토 엑셀 화면. 라벨 사진과 OCR 청구기호가 표시되고 원 청구기호 입력 칸은 비어 있다" loading="lazy"><figcaption>라벨별 사진과 OCR 텍스트를 나란히 확인하는 작업표</figcaption></figure></div></section>
+
+    <section class="case-section shell" aria-labelledby="challenge-title"><div class="case-section-label"><span>06 / CHALLENGES</span><h2 id="challenge-title">문제와 접근</h2></div><div class="case-section-content case-challenges"><article class="case-challenge"><span>CHALLENGE 01</span><h3>작은 라벨의 흐린 글자</h3><p>잘라낸 라벨 폭이 300px보다 작으면 Lanczos 보간으로 확대해 OCR에 전달합니다.</p></article><article class="case-challenge"><span>CHALLENGE 02</span><h3>청구기호에 섞이는 표시</h3><p>OCR 줄을 위치 순으로 정렬한 뒤 상단의 <code>200</code>과 하단의 <code>0</code> 표시만 제외합니다.</p></article></div></section>
+
+    <section class="case-section shell" aria-labelledby="result-title"><div class="case-section-label"><span>07 / RESULTS</span><h2 id="result-title">결과와 다음 단계</h2></div><div class="case-section-content"><p>50 epoch 학습 로그 마지막 행의 라벨 탐지 <strong>mAP50은 0.916</strong>입니다. 학습 중 검증에 사용한 21장 기준이며 독립적인 최종 테스트 성능은 아닙니다.</p><p>별도 검토표에서는 주석 상자 131개 중 130개가 예측 상자와 IoU 0.5 이상으로 연결됐습니다. 연결되지 않은 예측 53개도 있으나, 주석 누락 가능성을 확인하지 않아 모두 오탐으로 단정하지 않았습니다. OCR 정답 비교 수치는 아직 없습니다.</p><div class="case-next"><h3>다음에 할 일</h3><ul><li>원 청구기호를 대조해 OCR 정확도 평가</li><li>읽은 청구기호와 실제 서가 순서를 비교하는 오배열 판정 구현</li><li>연결되지 않은 탐지와 미탐지 사례를 검토해 모델 개선</li></ul></div></div></section>
 
     <div class="case-outro shell"><span>NEXT PROJECT</span><a href="drone-tracking.html">드론 객체 추적 제어</a><a class="case-back" href="index.html#work">프로젝트 목록으로</a></div>
   </main>

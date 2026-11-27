@@ -9,6 +9,9 @@
 .case-evidence{margin-top:70px;margin-bottom:20px}
 .case-evidence img{display:block;width:100%;max-height:780px;object-fit:contain;background:#e8f0fc;border:1px solid #cfdaea;border-radius:10px}
 .case-evidence figcaption{margin-top:14px;color:#647792;font-size:.85rem;line-height:1.6}
+.case-inline-figure{margin-top:26px}
+.case-inline-figure img{display:block;width:100%;height:auto;border:1px solid #d6e0ed;border-radius:10px;background:#fff}
+.case-inline-figure figcaption{margin-top:12px;color:#647792;font-size:.85rem;line-height:1.6}
 .autocar-visual{background:linear-gradient(145deg,#edf4ff,#dbe9fc);color:#204a8d}
 .autocar-grid{position:absolute;inset:0;background-image:linear-gradient(#6d97cc21 1px,transparent 1px),linear-gradient(90deg,#6d97cc21 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(135deg,#000,transparent 90%)}
 .autocar-route{position:absolute;inset:13% 12%;border:1px solid #89aee44d;border-radius:28px;background:#ffffff66}
