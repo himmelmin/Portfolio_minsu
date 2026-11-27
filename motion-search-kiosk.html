@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c111b">
+  <meta name="description" content="손동작 탐지 모델 파트를 담당할 예정인 2인 팀의 Motion Search Kiosk 개발 계획과 현재 확인 범위를 소개합니다.">
+  <meta property="og:type" content="article"><meta property="og:title" content="Motion Search Kiosk — 성민수">
+  <title>Motion Search Kiosk — 성민수</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="case-study.css"><link rel="stylesheet" href="theme-clean.css"><link rel="stylesheet" href="renewal.css?v=1">
+  <script src="script.js" defer></script><script src="renewal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header" id="top"><div class="shell header-inner">
+    <a class="brand" href="index.html" aria-label="성민수 포트폴리오 처음으로"><span class="brand-text">MINSU SEONG<span class="brand-dot">.</span><br><small>AI &amp; ROBOTICS DEVELOPER</small></span></a>
+    <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="주 메뉴"><a href="index.html">홈</a><a href="index.html#about">소개</a><a href="index.html#skills">기술</a><a href="index.html#work">프로젝트</a><a href="index.html#research">실험</a><a href="index.html#experience">활동</a><a href="index.html#contact">연락</a></nav>
+    <a class="header-github" href="https://github.com/himmelmin" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div></header>
+  <main id="main">
+    <div class="shell case-back-wrap"><a class="case-back" href="index.html#work">프로젝트 목록으로</a></div>
+    <section class="case-hero shell" aria-labelledby="case-title"><div class="case-intro">
+      <p class="section-label">COMPUTER VISION · PLANNING</p>
+      <h1 id="case-title">손동작을<br><em>인터페이스로.</em></h1>
+      <p class="case-subtitle">Motion Search Kiosk · 2인 팀 프로젝트</p>
+      <p class="case-summary">카메라로 손동작을 인식해 비접촉 키오스크를 조작하는 프로젝트입니다. 공개 저장소에는 탐지 모델과 키오스크 서비스의 개발 구조가 정리되어 있습니다. 현재 페이지는 확인된 계획과 역할 배정을 소개하며, 학습 성능이나 실제 시연 결과를 주장하지 않습니다.</p>
+      <p class="case-role"><strong>나의 역할 · 예정</strong> 팀 문서에는 HaGRID 데이터 준비, 손동작 탐지 모델 학습과 평가를 담당하는 것으로 배정돼 있습니다. 역할은 임시 배정으로 명시돼 있습니다.</p>
+      <ul class="tag-list" aria-label="계획된 기술"><li>HaGRID</li><li>YOLO</li><li>Computer Vision</li></ul>
+      <nav class="case-jump" aria-label="키오스크 프로젝트 바로가기"><a href="#overview-title">개요</a><a href="#role-title">역할</a><a href="#status-title">현재 단계</a><a href="#improvement-title">다음 목표</a></nav>
+    </div><div class="case-art"><div class="project-visual kiosk-visual" role="img" aria-label="손동작 입력과 키오스크 조작을 나타낸 개념 그래픽"><div class="kiosk-screen"><span>CAMERA INPUT</span><strong>GESTURE → INTERFACE</strong><div class="kiosk-options"><i>CURSOR</i><i>SELECT</i><i>NEXT</i></div></div><span class="media-label">CONCEPT VISUAL · PLANNING</span></div></div></section>
+    <div class="case-strip"><div class="shell case-strip-inner"><span>TEAM <b>2명</b></span><span>INPUT <b>손동작 영상</b></span><span>MY PART <b>탐지 모델 · 계획</b></span><span>STATUS <b>결과 검증 전</b></span></div></div>
+    <section class="case-section shell" aria-labelledby="overview-title"><div class="case-section-label"><span>01 / OVERVIEW</span><h2 id="overview-title">프로젝트 개요</h2></div><div class="case-section-content"><p class="case-lead">손동작을 키오스크 화면의 명령으로 바꾸는 비접촉 인터페이스를 목표로 합니다.</p><p>팀 저장소의 공개 문서에는 카메라 입력, 손동작 탐지, 제스처 해석, 키오스크 화면 연결이 계획돼 있습니다. 이 흐름은 현재 설계이며, 완성된 동작으로 표시하지 않습니다.</p></div></section>
+    <section class="case-section shell" aria-labelledby="role-title"><div class="case-section-label"><span>02 / MY CONTRIBUTION</span><h2 id="role-title">담당 역할</h2></div><div class="case-section-content"><p>공개된 팀 역할표에서 성민수는 데이터·학습·성능 평가를 포함한 손동작 탐지 모델 파트로 배정돼 있습니다. 키오스크 서비스와 웹 화면은 다른 팀원의 담당으로 구분돼 있습니다.</p><div class="case-callout"><strong>현재 확인 범위</strong><p>역할표에는 임시 배정이라고 적혀 있으며, 성민수 개인의 학습 실행 기록이나 측정 결과는 아직 공개 자료에서 확인하지 못했습니다.</p></div></div></section>
+    <section class="case-section shell" aria-labelledby="status-title"><div class="case-section-label"><span>03 / STATUS</span><h2 id="status-title">현재 단계</h2></div><div class="case-section-content"><ul class="case-feature-list"><li>HaGRID 기반 손동작 클래스와 학습 절차를 팀 문서에 정리</li><li>모델 파트와 서비스 파트를 분리한 2인 협업 구조 공개</li><li>모델 성능 수치·실제 카메라 시연 결과는 검증 전</li></ul></div></section>
+    <section class="case-section shell" aria-labelledby="improvement-title"><div class="case-section-label"><span>04 / NEXT GOALS</span><h2 id="improvement-title">다음 목표</h2></div><div class="case-section-content"><div class="case-next"><ul><li>담당 범위와 실제 기여 내역을 확정해 기록</li><li>데이터 구성과 모델 학습·평가 결과를 확인 가능한 수치로 정리</li><li>키오스크 연동 영상이나 시연 결과가 확보되면 공개</li></ul></div></div></section>
+    <section class="case-section shell" aria-labelledby="source-title"><div class="case-section-label"><span>05 / SOURCE</span><h2 id="source-title">공개 자료</h2></div><div class="case-section-content"><p>프로젝트 설명과 역할 배정은 팀의 공개 저장소를 기준으로 작성했습니다.</p><a class="project-link" href="https://github.com/jangjunwon-dev/motion_search_kiosk" target="_blank" rel="noopener noreferrer">팀 저장소 보기</a></div></section>
+    <div class="case-outro shell"><span>THE NEXT EXPERIMENT</span><a class="case-back" href="index.html#work">프로젝트 목록으로</a></div>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" href="index.html">MINSU SEONG<span>.</span></a><p>© <span id="copyright-year">2026</span> 성민수 · AI &amp; Robotics Developer</p><a href="#top">맨 위로</a></div></footer>
+</body>
+</html>

@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f9fc">
+  <meta name="theme-color" content="#0c111b">
   <meta name="description" content="성민수의 드론 객체 추적 제어 프로젝트 상세 기록. YOLOv3-tiny 객체 탐지와 Tello 이동 명령 연결 과정을 소개합니다.">
   <title>드론 객체 추적 제어 — 성민수</title>
+  <meta property="og:type" content="article"><meta property="og:title" content="드론 객체 추적 제어 — 성민수">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,14 +15,16 @@
   <link rel="stylesheet" href="case-study.css">
   <link rel="stylesheet" href="theme-clean.css?v=portfolio-approach-1">
   <link rel="stylesheet" href="project-media.css?v=portfolio-review-1">
+  <link rel="stylesheet" href="renewal.css?v=1">
   <script src="script.js" defer></script>
+  <script src="renewal.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="site-header" id="top"><div class="shell header-inner">
-    <a class="brand" href="index.html" aria-label="성민수 포트폴리오 처음으로"><span class="brand-mark">M<span>/</span></span><span class="brand-text">MINSU SEONG<br><small>AI · SOFTWARE</small></span></a>
+    <a class="brand" href="index.html" aria-label="성민수 포트폴리오 처음으로"><span class="brand-text">MINSU SEONG<span class="brand-dot">.</span><br><small>AI &amp; ROBOTICS DEVELOPER</small></span></a>
     <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span></button>
-    <nav class="primary-nav" id="primary-nav" aria-label="주 메뉴"><a href="index.html#work">프로젝트</a><a href="index.html#about">소개</a><a href="index.html#awards">수상</a><a href="index.html#learning">교육</a><a href="index.html#contact">연락</a></nav>
+    <nav class="primary-nav" id="primary-nav" aria-label="주 메뉴"><a href="index.html">홈</a><a href="index.html#about">소개</a><a href="index.html#skills">기술</a><a href="index.html#work">프로젝트</a><a href="index.html#research">실험</a><a href="index.html#experience">활동</a><a href="index.html#contact">연락</a></nav>
     <a class="header-github" href="https://github.com/himmelmin" target="_blank" rel="noopener noreferrer">GITHUB</a>
   </div></header>
 
@@ -32,6 +36,7 @@
       <p class="case-subtitle">드론 객체 추적 제어 · Tello</p>
       <p class="case-summary">도서 라벨 프로젝트에서 화면의 정보를 읽었다면, 여기서는 그 결과로 기체를 움직였습니다. YOLOv3-tiny가 찾은 대상의 중심 좌표를 Tello 드론의 좌우 이동 명령에 연결했습니다.</p>
       <p class="case-meta">팀 4명 · 담당: 객체 탐지와 드론 제어</p>
+      <p class="case-role"><strong>나의 역할</strong> 객체 탐지 결과의 중심 좌표를 계산하고 Tello의 좌우 이동 명령에 연결하는 제어 흐름을 맡았습니다.</p>
       <ul class="tag-list" aria-label="사용 기술"><li>Python</li><li>OpenCV DNN</li><li>YOLOv3-tiny</li><li>DJITelloPy</li><li>Tello</li></ul>
       <nav class="case-jump" aria-label="드론 제어 프로젝트 바로가기"><a href="#flow-title">작동 흐름</a><a href="#result-title">시연 결과</a><a href="#improvement-title">다음 목표</a></nav>
     </div><div class="case-art"><div class="project-visual visual-drone" aria-label="드론 추적을 상징하는 개념 그래픽" role="img"><div class="drone-orbit drone-orbit-one"></div><div class="drone-orbit drone-orbit-two"></div><div class="drone-core"><div class="drone-arm arm-a"></div><div class="drone-arm arm-b"></div><div class="drone-body">M</div></div><div class="drone-reticle"></div><span class="drone-code">TRACKING_TARGET: ACTIVE</span><span class="drone-coord">X: 0482<br>Y: 0261</span><span class="drone-visual-note">CONCEPT VISUAL</span></div></div></section>
@@ -52,6 +57,6 @@
 
     <div class="case-outro shell"><span>NEXT PROJECT</span><a href="robot-vehicle.html">AutoCar 3G 자율주행 프로젝트</a><a class="case-back" href="index.html#work">프로젝트 목록으로</a></div>
   </main>
-  <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" href="index.html">M/ <span>SEONG MINSU</span></a><p>© 2026 성민수 · AI & Software Portfolio</p><a href="#top">맨 위로</a></div></footer>
+  <footer class="site-footer"><div class="shell footer-inner"><a class="footer-brand" href="index.html">MINSU SEONG<span>.</span></a><p>© <span id="copyright-year">2026</span> 성민수 · AI &amp; Robotics Developer</p><a href="#top">맨 위로</a></div></footer>
 </body>
 </html>
