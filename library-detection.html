@@ -30,14 +30,14 @@
       <p class="section-label"><span>PROJECT 01</span> COMPUTER VISION</p>
       <h1 id="case-title">책등에서<br><em>정보를 읽다.</em></h1>
       <p class="case-subtitle">AI 기반 도서 라벨 탐지 · 청구기호 OCR</p>
-      <p class="case-summary">서가 사진에서 책등의 청구기호 라벨을 찾고 글자를 읽어 결과 파일로 정리했습니다. 사진 67장에 라벨 421개를 주석으로 만들고, 탐지·OCR·엑셀 출력까지 연결했습니다.</p>
+      <p class="case-summary">현장의 정보를 움직임으로 연결하려면 먼저 정확히 읽을 수 있어야 합니다. 책등의 작은 청구기호 라벨을 찾아 글자로 바꾸고, 사람이 확인할 수 있는 결과 파일까지 이어지는 흐름을 만들었습니다.</p>
       <p class="case-meta">2026.11.05 시작 · 팀 6명 · 담당: 라벨 탐지와 OCR</p>
       <ul class="tag-list" aria-label="사용 기술"><li>Python</li><li>Ultralytics YOLO</li><li>EasyOCR</li><li>Pillow</li><li>OpenPyXL</li></ul>
     </div><div class="case-art"><div class="project-visual media-visual media-library"><img src="assets/library-detection-result.png" alt="실제 서가 사진에서 책등 청구기호 라벨 여덟 개를 탐지 상자로 표시한 결과"><span class="media-label">ACTUAL DETECTION RESULT</span></div></div></section>
 
     <div class="case-strip"><div class="shell case-strip-inner"><span>INPUT <b>서가 사진</b></span><span>DETECT <b>책등 라벨</b></span><span>READ <b>청구기호</b></span><span>EXPORT <b>결과 파일</b></span></div></div>
 
-    <section class="case-section shell" aria-labelledby="overview-title"><div class="case-section-label"><span>01 / OVERVIEW</span><h2 id="overview-title">프로젝트 개요</h2></div><div class="case-section-content"><p class="case-lead">서가에서 책의 위치를 확인하기 위해 먼저 책등의 청구기호를 사진에서 읽는 작업입니다.</p><p>YOLO로 라벨 위치를 찾고, 각 라벨을 잘라 EasyOCR로 읽습니다. 사진 한 장 또는 폴더를 입력할 수 있으며, 탐지 상자가 표시된 이미지와 청구기호 목록을 저장할 수 있습니다.</p><div class="case-callout"><strong>현재 범위</strong><p>라벨 탐지와 청구기호 인식·결과 저장까지 구현했습니다. 읽어 낸 청구기호로 오배열 여부를 자동 판정하는 기능은 아직 구현 단계가 아닙니다.</p></div></div></section>
+    <section class="case-section shell" aria-labelledby="overview-title"><div class="case-section-label"><span>01 / OVERVIEW</span><h2 id="overview-title">프로젝트 개요</h2></div><div class="case-section-content"><p class="case-lead">책의 위치를 판단하기 전에, 서가 사진 속 작은 청구기호부터 읽어야 했습니다.</p><p>사진 67장에 라벨 421개를 주석으로 만들고, YOLO로 위치를 찾은 뒤 EasyOCR로 글자를 읽습니다. 사진 한 장 또는 폴더를 입력해 탐지 이미지와 청구기호 목록을 저장하고, 엑셀에서 라벨 사진과 인식 결과를 함께 검토할 수 있도록 연결했습니다.</p><div class="case-callout"><strong>현재 범위</strong><p>라벨 탐지와 청구기호 인식·결과 저장까지 구현했습니다. 읽어 낸 청구기호로 오배열 여부를 자동 판정하는 기능은 아직 구현 단계가 아닙니다.</p></div></div></section>
 
     <section class="case-section shell" aria-labelledby="data-title"><div class="case-section-label"><span>02 / DATA &amp; TRAINING</span><h2 id="data-title">데이터와 학습</h2></div><div class="case-section-content"><p class="case-lead">원본 서가 사진 67장에 책등 라벨 상자 421개를 주석으로 만들었습니다.</p><p>같은 촬영 묶음이 양쪽에 섞이지 않도록 사진을 묶음 단위로 분할해 학습 46장, 검증 21장으로 구성했습니다. 단일 <code>book_label</code> 클래스를 YOLO26n 시작 가중치로 50 epoch, 이미지 크기 960으로 학습했습니다.</p><p class="case-small-note">프로젝트 코드의 폴더명은 <code>test</code>이지만 학습 중 검증에 사용됐습니다. 독립적인 최종 테스트 세트는 아닙니다.</p></div></section>
 
@@ -49,7 +49,7 @@
 
     <section class="case-section shell" aria-labelledby="challenge-title"><div class="case-section-label"><span>06 / CHALLENGES</span><h2 id="challenge-title">문제와 접근</h2></div><div class="case-section-content case-challenges"><article class="case-challenge"><span>CHALLENGE 01</span><h3>작은 라벨의 흐린 글자</h3><p>잘라낸 라벨 폭이 300px보다 작으면 Lanczos 보간으로 확대해 OCR에 전달합니다.</p></article><article class="case-challenge"><span>CHALLENGE 02</span><h3>청구기호에 섞이는 표시</h3><p>OCR 줄을 위치 순으로 정렬한 뒤 상단의 <code>200</code>과 하단의 <code>0</code> 표시만 제외합니다.</p></article></div></section>
 
-    <section class="case-section shell" aria-labelledby="result-title"><div class="case-section-label"><span>07 / RESULTS</span><h2 id="result-title">결과</h2></div><div class="case-section-content"><p>50 epoch 학습 로그 마지막 행의 라벨 탐지 <strong>mAP50은 0.916, mAP50–95는 0.682</strong>입니다. 학습 중 검증에 사용한 21장 기준이며 독립적인 최종 테스트 성능은 아닙니다.</p><p>별도 검토표에서는 주석 상자 131개 중 130개가 예측 상자와 IoU 0.5 이상으로 연결됐습니다. 연결되지 않은 예측 53개도 있으나, 주석 누락 가능성을 확인하지 않아 모두 오탐으로 단정하지 않았습니다. OCR 정답 비교 수치는 아직 없습니다.</p></div></section>
+    <section class="case-section shell" aria-labelledby="result-title"><div class="case-section-label"><span>07 / RESULTS</span><h2 id="result-title">결과</h2></div><div class="case-section-content"><p>50 epoch 학습 로그 마지막 행의 라벨 탐지 <strong>mAP50은 0.916, mAP50–95는 0.682</strong>입니다. 학습 중 검증에 사용한 21장 기준이며 독립적인 최종 테스트 성능은 아닙니다.</p><p>별도 검토표에서는 주석 상자 131개 중 130개가 예측 상자와 IoU 0.5 이상으로 연결됐습니다. 연결되지 않은 예측 53개도 있으나, 주석 누락 가능성을 확인하지 않아 모두 오탐으로 단정하지 않았습니다. OCR 정답 비교 수치는 아직 없습니다.</p><p>이번 단계에서는 ‘찾았다’는 탐지 수치와 ‘제대로 읽었다’는 OCR 정확도를 분리해 보아야 한다는 점이 분명해졌습니다. 그래서 다음 단계는 원 청구기호를 대조한 OCR 평가와 실제 서가 순서 판정입니다.</p></div></section>
 
     <section class="case-section shell" aria-labelledby="improvement-title"><div class="case-section-label"><span>08 / NEXT STEPS</span><h2 id="improvement-title">앞으로 보완할 점</h2></div><div class="case-section-content"><div class="case-next"><ul><li>원 청구기호를 대조해 OCR 정확도 평가</li><li>읽은 청구기호와 실제 서가 순서를 비교하는 오배열 판정 구현</li><li>연결되지 않은 탐지와 미탐지 사례를 검토해 모델 개선</li></ul></div></div></section>
 

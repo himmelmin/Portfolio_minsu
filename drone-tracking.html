@@ -30,14 +30,14 @@
       <p class="section-label"><span>PROJECT 02</span> ROBOTICS / COMPUTER VISION</p>
       <h1 id="case-title">대상을 보고<span class="punctuation">,</span><br><em>움직임으로 잇다.</em></h1>
       <p class="case-subtitle">드론 객체 추적 제어 · Tello</p>
-      <p class="case-summary">YOLOv3-tiny 탐지 상자의 중심 좌표를 기준으로 Tello 드론에 좌우 이동 명령을 보내는 Python 프로젝트입니다. 카메라의 인식 결과를 실제 제어 명령에 연결했습니다.</p>
+      <p class="case-summary">도서 라벨 프로젝트에서 화면의 정보를 읽었다면, 여기서는 그 결과로 기체를 움직였습니다. YOLOv3-tiny가 찾은 대상의 중심 좌표를 Tello 드론의 좌우 이동 명령에 연결했습니다.</p>
       <p class="case-meta">팀 4명 · 담당: 객체 탐지와 드론 제어</p>
       <ul class="tag-list" aria-label="사용 기술"><li>Python</li><li>OpenCV DNN</li><li>YOLOv3-tiny</li><li>DJITelloPy</li><li>Tello</li></ul>
     </div><div class="case-art"><div class="project-visual visual-drone" aria-label="드론 추적을 상징하는 개념 그래픽" role="img"><div class="drone-orbit drone-orbit-one"></div><div class="drone-orbit drone-orbit-two"></div><div class="drone-core"><div class="drone-arm arm-a"></div><div class="drone-arm arm-b"></div><div class="drone-body">M</div></div><div class="drone-reticle"></div><span class="drone-code">TRACKING_TARGET: ACTIVE</span><span class="drone-coord">X: 0482<br>Y: 0261</span><span class="drone-visual-note">CONCEPT VISUAL</span></div></div></section>
 
     <div class="case-strip"><div class="shell case-strip-inner"><span>INPUT <b>카메라 프레임</b></span><span>DETECT <b>객체 상자</b></span><span>DECIDE <b>중심 좌표</b></span><span>ACT <b>좌우 이동</b></span></div></div>
 
-    <section class="case-section shell" aria-labelledby="overview-title"><div class="case-section-label"><span>01 / OVERVIEW</span><h2 id="overview-title">프로젝트 개요</h2></div><div class="case-section-content"><p class="case-lead">카메라로 인식한 대상의 화면상 위치를 실제 드론 이동 명령에 연결하는 실습 프로젝트입니다.</p><p>Tello 카메라 프레임을 OpenCV DNN으로 분석하고 탐지 상자의 중심이 화면 중앙 범위를 벗어나면 좌우 30cm 이동 명령을 보냅니다.</p><div class="case-callout"><strong>확인 범위</strong><p>코드와 발표자료에서 동작 흐름을 확인했습니다. 코드를 새 환경에서 독립적으로 재실행하거나 추적 성능을 검증하지는 않았습니다.</p></div></div></section>
+    <section class="case-section shell" aria-labelledby="overview-title"><div class="case-section-label"><span>01 / OVERVIEW</span><h2 id="overview-title">프로젝트 개요</h2></div><div class="case-section-content"><p class="case-lead">인식 결과가 화면에만 머물지 않고 실제 이동으로 이어지게 했습니다.</p><p>Tello 카메라 프레임을 OpenCV DNN으로 분석하고 탐지 상자의 중심이 화면 중앙 범위를 벗어나면 좌우 30cm 이동 명령을 보냅니다. 대상 위치를 제어 기준으로 바꾸는 과정이 이 프로젝트의 핵심입니다.</p><div class="case-callout"><strong>확인 범위</strong><p>코드와 발표자료에서 동작 흐름을 확인했습니다. 코드를 새 환경에서 독립적으로 재실행하거나 추적 성능을 검증하지는 않았습니다.</p></div></div></section>
 
     <section class="case-section shell" aria-labelledby="flow-title"><div class="case-section-label"><span>02 / PIPELINE</span><h2 id="flow-title">작동 흐름</h2></div><div class="case-section-content"><ol class="case-flow"><li><span>01</span><p>Tello 카메라 스트림 입력</p></li><li><span>02</span><p>프레임 320×320 변환 및 OpenCV DNN 추론</p></li><li><span>03</span><p>탐지 상자에 비최대 억제 적용</p></li><li><span>04</span><p>대상 중심의 수평 좌표 계산</p></li><li><span>05</span><p>중앙 구간을 벗어나면 좌우 30cm 이동 명령</p></li></ol></div></section>
 
@@ -45,7 +45,7 @@
 
     <section class="case-section shell" aria-labelledby="challenge-title"><div class="case-section-label"><span>04 / CHALLENGES</span><h2 id="challenge-title">문제와 접근</h2></div><div class="case-section-content case-challenges"><article class="case-challenge"><span>CHALLENGE 01</span><h3>추론과 이동 명령 사이의 지연</h3><p>발표자료에 지연이 기록돼 있습니다. 지연 보정 기능의 구현은 확인되지 않았습니다.</p></article><article class="case-challenge"><span>CHALLENGE 02</span><h3>개인 PC의 절대 경로 의존</h3><p>가중치·클래스 파일 경로가 코드에 직접 들어 있어 다른 환경에서 실행하기 전에 경로 수정이 필요합니다.</p></article></div></section>
 
-    <section class="case-section shell" aria-labelledby="result-title"><div class="case-section-label"><span>05 / RESULTS</span><h2 id="result-title">결과</h2></div><div class="case-section-content"><p>발표자료에 객체를 따라 좌우로 움직이는 시연 영상과 지연에 대한 설명이 있습니다. 정량적인 추적 정확도와 비행 안정성 평가, 독립 재실행 결과는 확인되지 않았습니다.</p></div></section>
+    <section class="case-section shell" aria-labelledby="result-title"><div class="case-section-label"><span>05 / RESULTS</span><h2 id="result-title">결과</h2></div><div class="case-section-content"><p>발표자료에 객체를 따라 좌우로 움직이는 시연 영상과 지연에 대한 설명이 있습니다. 화면 좌표를 실제 제어 명령으로 연결한 흐름은 확인했지만, 정량적인 추적 정확도와 비행 안정성 평가, 독립 재실행 결과는 확인되지 않았습니다.</p><p>드론이 반응하는 장면을 넘어 안정적으로 대상을 따라가는지를 말하려면 탐지 지연과 명령 빈도를 함께 측정해야 합니다. 다음 개선은 이 두 값을 기준으로 진행할 계획입니다.</p></div></section>
 
     <section class="case-section shell" aria-labelledby="improvement-title"><div class="case-section-label"><span>06 / NEXT STEPS</span><h2 id="improvement-title">앞으로 보완할 점</h2></div><div class="case-section-content"><div class="case-next"><ul><li>가중치·클래스 파일 경로를 설정 파일로 분리</li><li>탐지 지연과 이동 명령 빈도를 측정해 제어 안정성 개선</li><li>독립 테스트 데이터의 평가 기준과 결과 정리</li></ul></div></div></section>
 
