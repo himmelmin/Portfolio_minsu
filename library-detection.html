@@ -33,7 +33,7 @@
       <p class="case-summary">현장의 정보를 움직임으로 연결하려면 먼저 정확히 읽을 수 있어야 합니다. 책등의 작은 청구기호 라벨을 찾아 글자로 바꾸고, 사람이 확인할 수 있는 결과 파일까지 이어지는 흐름을 만들었습니다.</p>
       <p class="case-meta">2026.11.05 · 팀 7명 · 담당: 라벨 탐지와 OCR</p>
       <ul class="tag-list" aria-label="사용 기술"><li>Python</li><li>Ultralytics YOLO</li><li>EasyOCR</li><li>Pillow</li><li>OpenPyXL</li></ul>
-      <nav class="case-jump" aria-label="도서 라벨 프로젝트 바로가기"><a href="#result-title">평가 결과</a><a href="#output-title">실제 출력</a><a href="#improvement-title">다음 과제</a></nav>
+      <nav class="case-jump" aria-label="도서 라벨 프로젝트 바로가기"><a href="#result-title">평가 결과</a><a href="#output-title">실제 출력</a><a href="#improvement-title">다음 목표</a></nav>
     </div><div class="case-art"><div class="project-visual media-visual media-library"><img src="assets/library-detection-result.png" alt="실제 서가 사진에서 책등 청구기호 라벨 여덟 개를 탐지 상자로 표시한 결과"><span class="media-label">ACTUAL DETECTION RESULT</span></div></div></section>
 
     <div class="case-strip"><div class="shell case-strip-inner"><span>INPUT <b>서가 사진</b></span><span>DETECT <b>책등 라벨</b></span><span>READ <b>청구기호</b></span><span>EXPORT <b>결과 파일</b></span></div></div>
@@ -52,7 +52,7 @@
 
     <section class="case-section shell" aria-labelledby="result-title"><div class="case-section-label"><span>07 / RESULTS</span><h2 id="result-title">결과</h2></div><div class="case-section-content"><p>50 epoch 학습 로그 마지막 행의 라벨 탐지 <strong>mAP50은 0.916, mAP50–95는 0.682</strong>입니다. 학습 중 검증에 사용한 21장 기준이며 독립적인 최종 테스트 성능은 아닙니다.</p><p>별도 검토표에서는 주석 상자 131개 중 130개가 예측 상자와 IoU 0.5 이상으로 연결됐습니다. 연결되지 않은 예측 53개도 있으나, 주석 누락 가능성을 확인하지 않아 모두 오탐으로 단정하지 않았습니다. OCR 정답 비교 수치는 아직 없습니다.</p><p>이번 단계에서는 ‘찾았다’는 탐지 수치와 ‘제대로 읽었다’는 OCR 정확도를 분리해 보아야 한다는 점이 분명해졌습니다. 그래서 다음 단계는 원 청구기호를 대조한 OCR 평가와 실제 서가 순서 판정입니다.</p></div></section>
 
-    <section class="case-section shell" aria-labelledby="improvement-title"><div class="case-section-label"><span>08 / NEXT STEPS</span><h2 id="improvement-title">앞으로 보완할 점</h2></div><div class="case-section-content"><div class="case-next"><ul><li>원 청구기호를 대조해 OCR 정확도 평가</li><li>읽은 청구기호와 실제 서가 순서를 비교하는 오배열 판정 구현</li><li>연결되지 않은 탐지와 미탐지 사례를 검토해 모델 개선</li></ul></div></div></section>
+    <section class="case-section shell" aria-labelledby="improvement-title"><div class="case-section-label"><span>08 / NEXT GOALS</span><h2 id="improvement-title">다음 목표</h2></div><div class="case-section-content"><div class="case-next"><ul><li>원 청구기호를 대조해 OCR 정확도 평가</li><li>읽은 청구기호와 실제 서가 순서를 비교하는 오배열 판정 구현</li><li>연결되지 않은 탐지와 미탐지 사례를 검토해 모델 개선</li></ul></div></div></section>
 
     <div class="case-outro shell"><span>NEXT PROJECT</span><a href="drone-tracking.html">드론 객체 추적 제어</a><a class="case-back" href="index.html#work">프로젝트 목록으로</a></div>
   </main>
