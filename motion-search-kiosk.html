@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="case-study.css"><link rel="stylesheet" href="theme-clean.css"><link rel="stylesheet" href="renewal.css?v=1">
-  <script src="script.js" defer></script><script src="renewal.js" defer></script>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="case-study.css"><link rel="stylesheet" href="theme-clean.css"><link rel="stylesheet" href="renewal.css?v=kiosk-demo-1">
+  <script src="script.js" defer></script><script src="renewal.js?rev=kiosk-demo-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -32,7 +32,7 @@
       <p class="case-role"><strong>나의 역할</strong> 손동작 데이터 준비, YOLO26n·YOLO26s 학습 환경 조정, 50 epoch 학습 및 테스트 성능 비교를 담당했습니다. 키오스크 서비스와 웹 화면은 팀원의 담당입니다.</p>
       <ul class="tag-list" aria-label="사용 기술"><li>HaGRID</li><li>YOLO26</li><li>Computer Vision</li></ul>
       <nav class="case-jump" aria-label="키오스크 프로젝트 바로가기"><a href="#overview-title">개요</a><a href="#role-title">역할</a><a href="#status-title">평가 결과</a><a href="#improvement-title">다음 목표</a></nav>
-    </div><div class="case-art"><div class="project-visual kiosk-visual" role="img" aria-label="손동작 입력과 키오스크 조작을 나타낸 개념 그래픽"><div class="kiosk-screen"><span>CAMERA INPUT</span><strong>GESTURE → INTERFACE</strong><div class="kiosk-options"><i>CURSOR</i><i>SELECT</i><i>NEXT</i></div></div><span class="media-label">CONCEPT VISUAL · TEAM DEMO AVAILABLE</span></div></div></section>
+    </div><div class="case-art"><figure class="project-visual kiosk-visual"><img src="assets/motion-search-kiosk-demo.jpg" width="856" height="720" alt="팀 키오스크 웹 체험판의 메뉴 선택 화면과 오른쪽 손동작 안내 패널"><figcaption>팀 웹 체험판 · 마우스 모드</figcaption></figure></div></section>
     <div class="case-strip"><div class="shell case-strip-inner"><span>TEAM <b>2명</b></span><span>DATA <b>HaGRID 6종</b></span><span>MY PART <b>탐지 모델 · 평가</b></span><span>STATUS <b>모델 평가 완료</b></span></div></div>
     <section class="case-section shell" aria-labelledby="overview-title"><div class="case-section-label"><span>01 / OVERVIEW</span><h2 id="overview-title">프로젝트 개요</h2></div><div class="case-section-content"><p class="case-lead">손동작 인식을 화면 조작으로 연결하는 비접촉 키오스크를 만들고 있습니다.</p><p>HaGRID의 손동작 6종(one, fist, palm, like, dislike, peace)을 탐지 모델의 입력으로 사용합니다. 팀 웹 체험판은 ONNX Runtime Web으로 브라우저에서 카메라 또는 마우스 입력을 받아 명령을 시험할 수 있도록 공개됐습니다. 웹 체험판은 팀 결과물이며, 제 담당은 손동작 탐지 모델입니다.</p></div></section>
     <section class="case-section shell" aria-labelledby="role-title"><div class="case-section-label"><span>02 / MY CONTRIBUTION</span><h2 id="role-title">담당 역할</h2></div><div class="case-section-content"><p>HaGRID 학습 데이터 17,998장과 독립 테스트 데이터 3,600장으로 YOLO26n·YOLO26s를 같은 조건(이미지 크기 640, 각 50 epoch)에서 학습·평가했습니다. 초기에는 WSL 메모리 부족으로 학습이 중단됐지만 배치 크기를 64에서 32로 줄이고 데이터 로더 설정을 조정해 두 모델의 학습을 완료했습니다.</p><div class="case-callout"><strong>팀 내 역할 구분</strong><p>데이터·모델 학습·성능 평가는 성민수가, 제스처 해석·키오스크 서비스·웹 화면 통합은 팀원 장준원이 맡았습니다. 웹 체험판 전체를 개인 구현 성과로 표시하지 않습니다.</p></div></div></section>

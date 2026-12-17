@@ -65,7 +65,7 @@
   document.body.append(overlay);
   overlay.querySelector('button').addEventListener('click', () => overlay.close());
   overlay.addEventListener('click', (event) => { if (event.target === overlay) overlay.close(); });
-  document.querySelectorAll('.media-library img,.case-evidence img').forEach((img) => {
+  document.querySelectorAll('.media-library img,.case-evidence img,.kiosk-visual img').forEach((img) => {
     img.classList.add('zoomable-image');
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
