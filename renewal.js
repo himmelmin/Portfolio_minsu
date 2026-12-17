@@ -84,7 +84,7 @@
     navHome: 'Home', navAbout: 'About', navSkills: 'Skills', navProjects: 'Projects', navResearch: 'Research', navExperience: 'Experience', navContact: 'Contact',
     heroSlogan: 'Read with cameras. Move with robots.',
     heroIntro: 'I turn visual information into decisions and robotic action. After working on library label recognition and drone control, I am now testing AutoCar 3G on a real vehicle and exploring point-to-point movement in MuJoCo.',
-    viewProjects: 'View Projects', highlightsProjects: 'Projects and plans', highlightsAwards: 'Awards', highlightsGlobal: 'Overseas programs', highlightsFocus: 'Development focus'
+    viewProjects: 'View Projects', highlightsProjects: 'Projects', highlightsAwards: 'Awards', highlightsGlobal: 'Overseas programs', highlightsFocus: 'Development focus'
   };
   const translated = [...document.querySelectorAll('[data-i18n]')].map((el) => ({ el, original: el.textContent }));
   const englishCopy = {
@@ -106,9 +106,9 @@
     '.project-library .project-info > p:not(.project-index):not(.project-english)': ['To locate a book, its small spine label must first be read. I annotated 421 labels in 67 shelf images and connected detection, OCR, and spreadsheet review.'],
     '.project-drone .project-info > p:not(.project-index):not(.project-english)': ['I linked the center of a YOLOv3-tiny detection box to 30 cm left and right movement commands for a Tello drone.'],
     '.project-robot .project-info > p:not(.project-index):not(.project-english)': ['The long-term goal is material transport in a smart factory. After basic real-vehicle driving and an initial Webots test, I now use MuJoCo for simulation.'],
-    '.project-kiosk .project-info > p:not(.project-index):not(.project-english)': ['This two-person team project aims to control a kiosk through hand gestures. The public repository provisionally assigns me the model data, training, and evaluation part. No measured result is available yet.'],
-    '.project-facts dt': ['My role', 'Verified result', 'My role', 'Verified result', 'My role', 'Completed', 'In progress', 'Proposed role', 'Current status'],
-    '.project-facts dd': ['Label detection and OCR', '21 validation images during training · detection mAP50 0.916', 'Object detection and drone control', 'Left/right movement demonstrated · quantitative evaluation pending', 'Environment setup · vehicle and sensor checks · MuJoCo experiment', 'Vehicle setup and basic driving test', 'MuJoCo A-to-B movement experiment', 'Gesture model data · training · evaluation', 'Team design published · results not yet verified'],
+    '.project-kiosk .project-info > p:not(.project-index):not(.project-english)': ['In this two-person team project, I trained and evaluated YOLO26n and YOLO26s gesture detectors for 50 epochs. Their independent HaGRID test mAP50 scores were 0.9981 and 0.9966. The team has published a web demo; real webcam usability remains under review.'],
+    '.project-facts dt': ['My role', 'Verified result', 'My role', 'Verified result', 'My role', 'Completed', 'In progress', 'My role', 'Verified result'],
+    '.project-facts dd': ['Label detection and OCR', '21 validation images during training · detection mAP50 0.916', 'Object detection and drone control', 'Left/right movement demonstrated · quantitative evaluation pending', 'Environment setup · vehicle and sensor checks · MuJoCo experiment', 'Vehicle setup and basic driving test', 'MuJoCo A-to-B movement experiment', 'Gesture data · model training · evaluation', 'YOLO26n and YOLO26s trained and independently tested'],
     '.project-link': ['View project details', 'View project details', 'View project details', 'View project details'],
     '#research-title': ['Experiment.<br><em>Improve.</em>'],
     '.research-section .section-description': ['Documented technical experiments and ongoing validation from my projects.'],
